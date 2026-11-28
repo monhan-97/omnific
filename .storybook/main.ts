@@ -77,6 +77,11 @@ const config: StorybookConfig = {
         ...nextConfig.resolve,
         alias: developmentAliases,
       },
+      // Vite 6 / Storybook：用 127.0.0.1 或其它 hostname 打开时，放行 preview 的 vite-app.js
+      server: {
+        ...nextConfig.server,
+        allowedHosts: true,
+      },
     };
   },
 };
