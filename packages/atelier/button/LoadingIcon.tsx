@@ -18,7 +18,7 @@ const LoadingIcon: FC<LoadingIconProps> = props => {
     enter: {
       opacity: 1,
       scale: 1,
-      width: 16,
+      width: 14,
       marginRight: iconOnly ? 0 : 8,
     },
     exit: {

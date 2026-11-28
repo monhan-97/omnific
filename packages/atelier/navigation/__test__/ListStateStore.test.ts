@@ -87,4 +87,46 @@ describe('createListStateStore', () => {
     expect(onSelect).not.toHaveBeenCalled();
   });
 
+  it('initializes open keys from defaultOpenKeys', () => {
+    const store = createListStateStore({ defaultOpenKeys: ['docs'] });
+
+    expect(store.getOpenKeys()).toEqual(['docs']);
+  });
+
+  it('emits open change without mutating open keys', () => {
+    const store = createListStateStore({ defaultOpenKeys: ['docs'] });
+    const onOpenChange = vi.fn();
+
+    store.subscribeOpenChange(onOpenChange);
+    store.toggleOpenKey('settings');
+
+    expect(store.getOpenKeys()).toEqual(['docs']);
+    expect(onOpenChange).toHaveBeenCalledWith(['docs', 'settings']);
+  });
+
+  it('updates open keys through setOpenKeys', () => {
+    const store = createListStateStore();
+    const onChange = vi.fn();
+
+    store.subscribe(onChange);
+    store.setOpenKeys(['docs']);
+
+    expect(store.getOpenKeys()).toEqual(['docs']);
+    expect(onChange).toHaveBeenCalledOnce();
+
+    store.setOpenKeys(['docs']);
+
+    expect(onChange).toHaveBeenCalledOnce();
+  });
+
+  it('treats open keys with the same members as equal regardless of order', () => {
+    const store = createListStateStore({ defaultOpenKeys: ['docs', 'settings'] });
+    const onChange = vi.fn();
+
+    store.subscribe(onChange);
+    store.setOpenKeys(['settings', 'docs']);
+
+    expect(onChange).not.toHaveBeenCalled();
+    expect(store.getOpenKeys()).toEqual(['docs', 'settings']);
+  });
 });

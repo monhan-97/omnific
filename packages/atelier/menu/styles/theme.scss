@@ -1,6 +1,7 @@
 @use '../../styles/functions' as *;
 
 $prefix-menu-list: component-prefixes(menu-list);
+$prefix-menu-group: component-prefixes(menu-group);
 $prefix-cls: component-prefixes(menu-item);
 $prefix-list-icon: component-prefixes(list-item-icon);
 
@@ -69,5 +70,16 @@ $prefix-list-icon: component-prefixes(list-item-icon);
 
   &[data-size='large'] {
     --menu-item-font-size: var(--font-size-lg);
+  }
+}
+
+.#{$prefix-menu-group} {
+  // 子项选中时高亮祖先触发器文字（收起不卸载，保证 :has 仍能命中）
+  &:has([data-selected='true']) > .#{$prefix-menu-group}-trigger {
+    color: var(--color-accent-fg);
+  }
+
+  &-arrow {
+    color: var(--color-fg-muted);
   }
 }

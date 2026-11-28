@@ -51,16 +51,21 @@ export type TransitionCycle = {
 };
 
 /**
- * 动画关键帧或根据自定义参数生成关键帧的函数。
+ * 动画关键帧或根据节点生成关键帧的函数。
  */
-export type Variant<Custom = unknown> =
+export type Variant =
   | DOMKeyframesDefinition
-  | ((custom: Custom | undefined, node: HTMLElement) => DOMKeyframesDefinition);
+  | ((node: HTMLElement) => DOMKeyframesDefinition);
+
+/**
+ * 进入或退出动画变体别名。
+ */
+export type VariantAlias = 'enter' | 'exit';
 
 /**
  * 进入与退出动画变体集合。
  */
-export type Variants<Custom = unknown> = Record<'enter' | 'exit', Variant<Custom>>;
+export type Variants = Record<VariantAlias, Variant>;
 
 /**
  * 各过渡状态对应的行内样式。
@@ -88,15 +93,11 @@ export type TransitionResult = {
 /**
  * useTransitionStatus Hook 配置。
  */
-export type TransitionOptions<Custom = unknown> = TransitionCycle & {
+export type TransitionOptions = TransitionCycle & {
   /**
    * 组件首次挂载时是否执行进入动画。
    */
   appear?: boolean;
-  /**
-   * 传递给动画变体生成函数的自定义参数。
-   */
-  custom?: Custom;
   /**
    * 动画持续时间，单位为秒。
    */
@@ -104,11 +105,11 @@ export type TransitionOptions<Custom = unknown> = TransitionCycle & {
   /**
    * 进入动画。
    */
-  enter?: Variant<Custom>;
+  enter?: Variant;
   /**
    * 退出动画。
    */
-  exit?: Variant<Custom>;
+  exit?: Variant;
   /**
    * 是否显示元素并触发进入或退出状态。
    */

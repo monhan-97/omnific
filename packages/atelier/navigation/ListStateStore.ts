@@ -9,6 +9,12 @@ export type ListStateStoreOptions = {
   activeIndex?: number;
   /** 初始化选中项，只在创建 store 时读取一次。 */
   defaultSelectedKey?: string;
+  /**
+   * 初始化展开项，只在创建 store 时读取一次。
+   *
+   * @default []
+   */
+  defaultOpenKeys?: string[];
 };
 
 /** `ListStateStore.getItemProps` 的 item 属性。 */
@@ -17,24 +23,35 @@ export type ListStateItemProps = InteractionProps & {
   value?: string;
 };
 
+const isSameOpenKeys = (left: string[], right: string[]) => {
+  if (left.length !== right.length) return false;
+  const leftSet = new Set(left);
+  return right.every(key => leftSet.has(key));
+};
+
 /**
  * 创建列表交互状态 store。
  *
  * 与 ListCollectionStore 分开：
  * - ListCollectionStore 负责 DOM 顺序、索引和标签。
- * - ListStateStore 负责保存 active item 与选中项；受控/非受控策略由 useListState 决定。
+ * - ListStateStore 负责保存 active item、选中项与展开项；受控/非受控策略由 useListState 决定。
  */
 export const createListStateStore = (options: ListStateStoreOptions = {}) => {
   let activeIndex = options.activeIndex ?? null;
 
   let selectedKey = options.defaultSelectedKey;
 
+  let openKeys = options.defaultOpenKeys ?? [];
+
   const { subscribe, emit } = createEmitter();
   const { subscribe: subscribeSelection, emit: emitSelection } = createEmitter<string>();
+  const { subscribe: subscribeOpenChange, emit: emitOpenChange } = createEmitter<string[]>();
 
   const getActiveIndex = () => activeIndex;
 
   const getSelectedKey = () => selectedKey;
+
+  const getOpenKeys = () => openKeys;
 
   const setActiveIndex = (index: number | null) => {
     if (Object.is(activeIndex, index)) return;
@@ -50,12 +67,28 @@ export const createListStateStore = (options: ListStateStoreOptions = {}) => {
     emit();
   };
 
+  const setOpenKeys = (nextOpenKeys: string[]) => {
+    if (isSameOpenKeys(openKeys, nextOpenKeys)) return;
+    openKeys = nextOpenKeys;
+    emit();
+  };
+
   const selectKey = (value: string) => {
     if (Object.is(selectedKey, value)) return;
 
     emitSelection(value);
   };
 
+  /**
+   * 请求切换指定 key 的展开态；不直接改 store，由 useListState 处理受控策略。
+   */
+  const toggleOpenKey = (key: string) => {
+    const nextOpenKeySet = new Set(openKeys);
+    if (!nextOpenKeySet.delete(key)) {
+      nextOpenKeySet.add(key);
+    }
+    emitOpenChange([...nextOpenKeySet]);
+  };
   /**
    * 生成 item 的交互 props，并在 focus / click 时同步 activeIndex。
    */
@@ -83,11 +116,15 @@ export const createListStateStore = (options: ListStateStoreOptions = {}) => {
   return {
     getActiveIndex,
     getItemProps,
+    getOpenKeys,
     getSelectedKey,
     setActiveIndex,
+    setOpenKeys,
     setSelectedKey,
     subscribe,
+    subscribeOpenChange,
     subscribeSelection,
+    toggleOpenKey,
   } as const;
 };
 

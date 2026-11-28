@@ -59,6 +59,16 @@ describe('MenuList', () => {
     expect(getMenu()).toHaveAttribute('data-size', 'default');
   });
 
+  it('writes indent to --menu-group-indent', () => {
+    render(
+      <MenuList indent={24}>
+        <MenuItem>One</MenuItem>
+      </MenuList>,
+    );
+
+    expect(getMenu().style.getPropertyValue('--menu-group-indent')).toBe('24px');
+  });
+
   it('activates the clicked item', () => {
     render(
       <MenuList>

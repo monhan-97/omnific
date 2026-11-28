@@ -9,12 +9,9 @@ import type { TransitionOptions, TransitionResult, TransitionStatus } from './ty
 /**
  * 管理元素进入、退出、挂载状态及对应动画。
  */
-export const useTransitionStatus = <Custom = unknown>(
-  options: TransitionOptions<Custom>,
-): TransitionResult => {
+export const useTransitionStatus = (options: TransitionOptions): TransitionResult => {
   const {
     appear = false,
-    custom,
     duration = 0.3,
     enter,
     exit,
@@ -49,7 +46,7 @@ export const useTransitionStatus = <Custom = unknown>(
     onEnter?.(element);
 
     try {
-      await animate(element, resolveValue(enter, custom, element), { duration });
+      await animate(element, resolveValue(enter, element), { duration });
     } catch (error) {
       if (isAnimationAbortError(error)) return;
       throw error;
@@ -67,7 +64,7 @@ export const useTransitionStatus = <Custom = unknown>(
     onExit?.(element);
 
     try {
-      await animate(element, resolveValue(exit, custom, element), { duration });
+      await animate(element, resolveValue(exit, element), { duration });
     } catch (error) {
       if (isAnimationAbortError(error)) return;
       throw error;

@@ -7,4 +7,8 @@ describe('menu entry', () => {
     expect(menu.useListNavigation).toBeTypeOf('function');
     expect(menu.useTypeahead).toBeTypeOf('function');
   });
+
+  it('exports MenuGroup', () => {
+    expect(menu.MenuGroup).toBeTypeOf('function');
+  });
 });

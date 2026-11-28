@@ -6,7 +6,7 @@ export { useInteractions } from './useInteractions';
 export { useListCollection } from './useListCollection';
 export { useListItem } from './useListItem';
 export { useListNavigation } from './useListNavigation';
-export { useActiveIndex, useListState, useSelectedKey } from './useListState';
+export { useActiveIndex, useListState, useOpenKey, useSelectedKey } from './useListState';
 export { useTypeahead } from './useTypeahead';
 
 export type { ListCollectionProps } from './ListCollection';

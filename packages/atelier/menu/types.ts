@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef } from 'react';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 
 import type { ComponentSize } from '../types';
 
@@ -39,6 +39,19 @@ export type MenuItemProps = Omit<ComponentPropsWithRef<'button'>, 'value'> & {
 };
 
 /**
+ * MenuGroup 组件属性。
+ */
+export type MenuGroupProps = Omit<ComponentPropsWithRef<'div'>, 'title'> & {
+  /**
+   * 对应 `MenuList.openKeys` 的唯一 key。
+   */
+  value: string;
+  /**
+   * 分组触发器内容。
+   */
+  title: ReactNode;
+};
+/**
  * MenuList 组件属性。
  */
 export type MenuListProps = Omit<ComponentPropsWithRef<'div'>, 'onSelect'> & {
@@ -55,6 +68,20 @@ export type MenuListProps = Omit<ComponentPropsWithRef<'div'>, 'onSelect'> & {
    */
   onSelect?: (selectedKey: string) => void;
   /**
+   * 受控展开的 MenuGroup key 列表；不传表示非受控模式。
+   */
+  openKeys?: string[];
+  /**
+   * 非受控模式的初始展开 key 列表。
+   *
+   * @default []
+   */
+  defaultOpenKeys?: string[];
+  /**
+   * MenuGroup 展开态变化时触发，返回下一组 openKeys。
+   */
+  onOpenChange?: (openKeys: string[]) => void;
+  /**
    * 菜单列表的统一尺寸，通过 CSS 变量继承给内部 MenuItem。
    *
    * MenuItem 自身的 `size` 覆盖该值；`default` 保留列表继承值。
@@ -62,4 +89,12 @@ export type MenuListProps = Omit<ComponentPropsWithRef<'div'>, 'onSelect'> & {
    * @default 'default'
    */
   size?: ComponentSize;
+  /**
+   * 嵌套 MenuGroup 每层缩进（单位 px），写入 CSS 变量 `--menu-group-indent`。
+   *
+   * 也可直接在 `style` / 主题中覆盖该变量。
+   *
+   * @default 16
+   */
+  indent?: number;
 };

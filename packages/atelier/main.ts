@@ -6,10 +6,13 @@ export type { BoxProps } from './box/types';
 export { Button } from './button';
 export type { ButtonProps } from './button/types';
 
+export { Collapse } from './collapse';
+export type { CollapseOrientation, CollapseOwnProps, CollapseProps } from './collapse/types';
+
 export { ListItemIcon, ListItemText } from './list';
 
-export { MenuItem, MenuList } from './menu';
-export type { MenuItemProps, MenuListProps } from './menu/types';
+export { MenuGroup, MenuItem, MenuList } from './menu';
+export type { MenuGroupProps, MenuItemProps, MenuListProps } from './menu/types';
 
 export {
   ListCollection,
@@ -24,6 +27,7 @@ export {
   useListNavigation,
   useListState,
   useListStateContext,
+  useOpenKey,
   useSelectedKey,
   useTypeahead,
 } from './navigation';
@@ -53,4 +57,10 @@ export type {
 } from './navigation';
 
 export { ENTERED, ENTERING, EXITED, EXITING, UNMOUNTED, useTransitionStatus } from './transition';
-export type { TransitionOptions } from './transition/types';
+export type {
+  TransitionOptions,
+  TransitionStyles,
+  Variant,
+  VariantAlias,
+  Variants,
+} from './transition/types';

@@ -1,6 +1,7 @@
 @use '../../styles/functions' as *;
 
 $prefix-menu-list: component-prefixes(menu-list);
+$prefix-menu-group: component-prefixes(menu-group);
 $prefix-cls: component-prefixes(menu-item);
 $prefix-list-icon: component-prefixes(list-item-icon);
 $prefix-list-text: component-prefixes(list-item-text);
@@ -46,6 +47,7 @@ $prefix-list-text: component-prefixes(list-item-text);
 .#{$prefix-menu-list} {
   --menu-item-height: var(--control-height-md);
   --menu-item-padding-inline: 16px;
+  --menu-group-indent: 16px;
 
   display: flex;
   flex-direction: column;
@@ -59,5 +61,29 @@ $prefix-list-text: component-prefixes(list-item-text);
   &[data-size='large'] {
     --menu-item-height: var(--control-height-lg);
     --menu-item-padding-inline: 20px;
+  }
+}
+
+.#{$prefix-menu-group} {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  &-trigger {
+    width: 100%;
+  }
+
+  &-arrow {
+    flex-shrink: 0;
+    margin-left: auto;
+    transition: transform 0.2s;
+  }
+
+  &[data-open] &-arrow {
+    transform: rotate(90deg);
+  }
+
+  &-list {
+    padding-left: var(--menu-group-indent);
   }
 }

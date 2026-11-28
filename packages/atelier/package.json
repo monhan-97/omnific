@@ -37,6 +37,11 @@
       "import": "./dist/button/index.js",
       "default": "./dist/button/index.js"
     },
+    "./collapse": {
+      "types": "./dist/collapse/index.d.ts",
+      "import": "./dist/collapse/index.js",
+      "default": "./dist/collapse/index.js"
+    },
     "./list": {
       "types": "./dist/list/index.d.ts",
       "import": "./dist/list/index.js",

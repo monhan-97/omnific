@@ -3,8 +3,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MenuList } from '@omnific/atelier';
 
 import {
+  MenuListAccordionOpenKeysExample,
   MenuListDisabledExample,
+  MenuListIndentExample,
   MenuListKeyboardExample,
+  MenuListNestedGroupsExample,
+  MenuListOpenKeysExample,
   MenuListSelectedExample,
   MenuListSizeExample,
   MenuListTypeaheadExample,
@@ -91,4 +95,55 @@ export const Typeahead: MenuListStory = {
     },
   },
   render: MenuListTypeaheadExample,
+};
+
+export const OpenKeys: MenuListStory = {
+  name: '展开分组',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'MenuList 通过 openKeys / defaultOpenKeys / onOpenChange 管理 MenuGroup 展开态；与 selectedKey 正交。',
+      },
+    },
+  },
+  render: MenuListOpenKeysExample,
+};
+
+export const AccordionOpenKeys: MenuListStory = {
+  name: '手风琴展开',
+  parameters: {
+    docs: {
+      description: {
+        story: '在 onOpenChange 中裁剪 openKeys，即可实现同时只展开一组，无需额外 Accordion 组件。',
+      },
+    },
+  },
+  render: MenuListAccordionOpenKeysExample,
+};
+
+export const NestedGroups: MenuListStory = {
+  name: '多层嵌套',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '多层 MenuGroup 通过 `--menu-group-indent` 累加缩进；选中深层项时祖先 trigger 由 :has 高亮，收起不卸载。',
+      },
+    },
+  },
+  render: MenuListNestedGroupsExample,
+};
+
+export const Indent: MenuListStory = {
+  name: '缩进',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'MenuList.indent（单位 px）写入 `--menu-group-indent`，控制每层 MenuGroup 列表的 padding-left；默认 16。',
+      },
+    },
+  },
+  render: MenuListIndentExample,
 };

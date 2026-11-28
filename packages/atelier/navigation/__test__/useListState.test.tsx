@@ -58,4 +58,53 @@ describe('useListState', () => {
 
     expect(result.current.getSelectedKey()).toBe('two');
   });
+
+  it('toggles open keys before onOpenChange in uncontrolled mode', () => {
+    const storeRef: { current: ListStateStore | null } = { current: null };
+
+    const onOpenChange = vi.fn(() => {
+      expect(storeRef.current?.getOpenKeys()).toEqual(['docs', 'settings']);
+    });
+
+    const { result } = renderHook(() => {
+      const store = useListState({ defaultOpenKeys: ['docs'], onOpenChange });
+      storeRef.current = store;
+      return store;
+    });
+
+    act(() => {
+      result.current.toggleOpenKey('settings');
+    });
+
+    expect(onOpenChange).toHaveBeenCalledWith(['docs', 'settings']);
+    expect(result.current.getOpenKeys()).toEqual(['docs', 'settings']);
+  });
+
+  it('keeps controlled openKeys unchanged until the value updates', () => {
+    const storeRef: { current: ListStateStore | null } = { current: null };
+
+    const onOpenChange = vi.fn(() => {
+      expect(storeRef.current?.getOpenKeys()).toEqual(['docs']);
+    });
+
+    const { result, rerender } = renderHook(
+      ({ openKeys }: { openKeys: string[] }) => {
+        const store = useListState({ onOpenChange, openKeys });
+        storeRef.current = store;
+        return store;
+      },
+      { initialProps: { openKeys: ['docs'] } },
+    );
+
+    act(() => {
+      result.current.toggleOpenKey('settings');
+    });
+
+    expect(onOpenChange).toHaveBeenCalledWith(['docs', 'settings']);
+    expect(result.current.getOpenKeys()).toEqual(['docs']);
+
+    rerender({ openKeys: ['docs', 'settings'] });
+
+    expect(result.current.getOpenKeys()).toEqual(['docs', 'settings']);
+  });
 });

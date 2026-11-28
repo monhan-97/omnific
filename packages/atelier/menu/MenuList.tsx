@@ -12,25 +12,31 @@ import { useListCollection } from '../navigation/useListCollection';
 import { useListNavigation } from '../navigation/useListNavigation';
 import { useListState } from '../navigation/useListState';
 import { useTypeahead } from '../navigation/useTypeahead';
+import { mergeCssVars } from '../system/merge-css-vars';
 
 /**
- * 菜单列表容器，组合 item 注册、active 状态、选中状态和键盘导航。
+ * 菜单列表容器，组合 item 注册、active 状态、选中状态、展开态和键盘导航。
  */
 export const MenuList = (props: MenuListProps) => {
   const {
     'aria-orientation': ariaOrientation = 'vertical',
     children,
     className,
+    defaultOpenKeys,
     defaultSelectedKey,
+    indent,
     onClick,
     onFocus,
     onKeyDown,
     onKeyUp,
+    onOpenChange,
     onSelect,
+    openKeys,
     ref,
     role = 'menu',
     selectedKey,
     size = 'default',
+    style,
     tabIndex = -1,
     ...rest
   } = props;
@@ -42,8 +48,11 @@ export const MenuList = (props: MenuListProps) => {
   const collection = useListCollection();
 
   const state = useListState({
+    defaultOpenKeys,
     defaultSelectedKey,
+    onOpenChange,
     onSelect,
+    openKeys,
     selectedKey,
   });
 
@@ -78,6 +87,7 @@ export const MenuList = (props: MenuListProps) => {
           data-size={size}
           ref={handleRef}
           role={role}
+          style={mergeCssVars(style, { '--menu-group-indent': indent })}
           tabIndex={tabIndex}
         >
           {children}

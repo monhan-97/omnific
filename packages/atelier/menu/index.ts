@@ -11,6 +11,7 @@ export type {
   UseListNavigationOptions,
   UseTypeaheadOptions,
 } from '../navigation';
+export { MenuGroup } from './MenuGroup';
 export { MenuItem } from './MenuItem';
 export { MenuList } from './MenuList';
-export type { MenuItemProps, MenuListProps } from './types';
+export type { MenuGroupProps, MenuItemProps, MenuListProps } from './types';
