@@ -9,7 +9,7 @@
 ### Patch Changes
 
 - Updated dependencies
-  - @omnific/icons@0.1.5
+  - @omnific/icons@0.1.6
 
 ## 0.6.0
 
