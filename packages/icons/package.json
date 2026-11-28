@@ -27,6 +27,11 @@
       "import": "./dist/main.js",
       "default": "./dist/main.js"
     },
+    "./ChevronRight": {
+      "types": "./dist/ChevronRight.d.ts",
+      "import": "./dist/ChevronRight.js",
+      "default": "./dist/ChevronRight.js"
+    },
     "./ChevronUp": {
       "types": "./dist/ChevronUp.d.ts",
       "import": "./dist/ChevronUp.js",

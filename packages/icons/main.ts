@@ -1,3 +1,4 @@
+export { ChevronRight, type ChevronRightProps } from './ChevronRight';
 export { ChevronUp, type ChevronUpProps } from './ChevronUp';
 export { EyeIcon, type EyeIconProps } from './EyeIcon';
 export { EyeOffIcon, type EyeOffIconProps } from './EyeOffIcon';

@@ -1,6 +1,7 @@
 import type { ComponentPropsWithRef, ComponentType } from 'react';
 
 import {
+  ChevronRight,
   ChevronUp,
   EyeIcon,
   EyeOffIcon,
@@ -60,6 +61,13 @@ export type IconEntry = {
  * Type-safe icon metadata used by the React preview app.
  */
 export const iconEntries = [
+  {
+    name: 'ChevronRight',
+    Component: ChevronRight,
+    description: '表示向右展开或进入下一级菜单。',
+    categories: ['Arrows', 'Navigation'],
+    keywords: ['chevron', 'right', 'forward', 'expand', 'submenu', 'menu'],
+  },
   {
     name: 'ChevronUp',
     Component: ChevronUp,

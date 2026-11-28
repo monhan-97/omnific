@@ -35,7 +35,7 @@ describe('IconGallery', () => {
     expect(screen.getByRole('main', { name: 'Icons' })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Customizer' })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Icon browser' })).toBeInTheDocument();
-    expect(screen.getByPlaceholderText('Search 9 icons…')).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('Search 10 icons…')).toBeInTheDocument();
   });
 
   it('uses accessible icon buttons and opens details on demand', async () => {
@@ -212,7 +212,7 @@ describe('IconGallery', () => {
 
     await user.click(screen.getByRole('button', { name: /^Status/ }));
     expect(screen.getByRole('button', { name: 'EyeIcon' })).toBeInTheDocument();
-    expect(screen.getByLabelText('9 matching icons')).toBeInTheDocument();
+    expect(screen.getByLabelText('10 matching icons')).toBeInTheDocument();
   });
 
   it('opens and closes the mobile customizer controls', async () => {
