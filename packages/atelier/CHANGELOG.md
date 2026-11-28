@@ -1,5 +1,16 @@
 # @omnific/atelier
 
+## 0.7.0
+
+### Minor Changes
+
+- Add `Collapse` and `MenuGroup` with `openKeys` / `indent`, selected-descendant trigger highlighting via `:has`, and `mergeCssVars`. BREAKING: `useTransitionStatus` variants no longer accept a `custom` argument; enter/exit resolvers now receive only the element node.
+
+### Patch Changes
+
+- Updated dependencies
+  - @omnific/icons@0.1.5
+
 ## 0.6.0
 
 ### Minor Changes
