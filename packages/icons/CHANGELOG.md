@@ -1,5 +1,18 @@
 # @omnific/icons
 
+## 0.2.0
+
+### Minor Changes
+
+- adbccad: Add sidebar navigation icons from Lucide artwork: `LayoutDashboard`, `Users`, `Shield`, `Menu`, `ScrollText`, `LogIn`, `History`, `CircleUser`, and `Settings`.
+- adbccad: Add `CircleCheck`, `CircleX`, `Info`, and `CircleAlert` status icons from Lucide artwork for success, error, info, and warning feedback.
+
+### Patch Changes
+
+- adbccad: Add `ChevronLeft` from Lucide artwork for leftward navigation and sidebar collapse controls.
+- adbccad: Clarify that barrel imports are tree-shaken under production bundlers, while per-icon paths remain available.
+- adbccad: Add `UserCog` from Lucide artwork for role configuration, and remove unused `Shield`.
+
 ## 0.1.6
 
 ### Patch Changes
