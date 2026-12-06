@@ -1,5 +1,11 @@
 # @omnific/eslint-config
 
+## 2.2.0
+
+### Minor Changes
+
+- a764d41: Tighten import-x rules for type imports, cycles, and self-package imports; break react-scripts script context cycle; detect app-local @swc/helpers and declare it as an optional peer; require jotai ^3.1.
+
 ## 2.1.3
 
 ### Patch Changes
