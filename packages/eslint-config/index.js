@@ -3,6 +3,7 @@ import path from 'node:path';
 
 import js from '@eslint/js';
 import tsEslintPlugin from '@typescript-eslint/eslint-plugin';
+import tsParser from '@typescript-eslint/parser';
 import eslintConfigPrettier from 'eslint-config-prettier';
 import { defineConfig, globalIgnores, includeIgnoreFile } from 'eslint/config';
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
@@ -130,6 +131,16 @@ const commonConfig = {
         commonjs: true,
         caseSensitiveStrict: true,
         amd: true,
+        includeTypes: true,
+      },
+    ],
+    'import-x/no-cycle': ['warn', { includeTypes: true }],
+    'import-x/no-self-import': 'error',
+    'import-x/no-self-package-import': [
+      'error',
+      {
+        // examples / stories / docs intentionally exercise public package exports
+        allowInFiles: ['**/examples/**', '**/__stories__/**', '**/docs/**'],
       },
     ],
     'import-x/default': 'off',
@@ -172,6 +183,12 @@ const typeScriptRecommendedConfigs = tsEslintPlugin.configs['flat/recommended'].
 const typeScriptConfig = {
   files: typeScriptFiles,
   settings: {
+    'import-x/parsers-next': [
+      {
+        parser: tsParser,
+        extensions: ['.ts', '.tsx', '.mts', '.cts'],
+      },
+    ],
     'import-x/resolver-next': [
       createTypeScriptImportResolver({ alwaysTryTypes: true }),
       createNodeResolver(),
