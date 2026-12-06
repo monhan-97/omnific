@@ -22,7 +22,8 @@ export const defaultColors = {
     base: 'rgb(0 0 0 / 88%)',
     muted: 'rgb(0 0 0 / 45%)',
     subtle: 'rgb(0 0 0 / 25%)',
-    inverted: '{colors.white}',
+    // MenuItem hover 复用；默认 light 与正文同色，避免浅底上跳成白字
+    inverted: 'rgb(0 0 0 / 88%)',
     disabled: 'rgb(0 0 0 / 25%)',
     danger: '{colors.danger.400}',
     warning: '{colors.warning.400}',

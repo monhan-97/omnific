@@ -12,7 +12,17 @@ export type { CollapseOrientation, CollapseOwnProps, CollapseProps } from './col
 export { ListItemIcon, ListItemText } from './list';
 
 export { MenuGroup, MenuItem, MenuList } from './menu';
-export type { MenuGroupProps, MenuItemProps, MenuListProps } from './menu/types';
+export type {
+  MenuGroupOwnProps,
+  MenuGroupProps,
+  MenuItemOwnProps,
+  MenuItemProps,
+  MenuListOwnProps,
+  MenuListProps,
+} from './menu/types';
+
+export { Result } from './result';
+export type { ResultOwnProps, ResultProps, ResultStatus } from './result';
 
 export {
   ListCollection,

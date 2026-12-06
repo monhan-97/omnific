@@ -1,11 +1,12 @@
+import type { Override } from '@omnific/types';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
 import type { ComponentSize } from '../types';
 
 /**
- * MenuItem 组件属性。
+ * MenuItem 自有属性。
  */
-export type MenuItemProps = Omit<ComponentPropsWithRef<'button'>, 'value'> & {
+export interface MenuItemOwnProps {
   /**
    * 菜单项的唯一值，在 MenuList 中用于选中。
    */
@@ -36,25 +37,44 @@ export type MenuItemProps = Omit<ComponentPropsWithRef<'button'>, 'value'> & {
    * 传入 `null` 可让该项不参与 typeahead；禁用项始终使用 `null`。
    */
   label?: string | null;
-};
+}
 
 /**
- * MenuGroup 组件属性。
+ * MenuItem 组件属性。
+ *
+ * 使用 `interface` 扩展原生 button props，便于 Storybook Docgen 推断 Controls。
  */
-export type MenuGroupProps = Omit<ComponentPropsWithRef<'div'>, 'title'> & {
+export interface MenuItemProps
+  extends Override<ComponentPropsWithRef<'button'>, MenuItemOwnProps> {}
+
+/**
+ * MenuGroup 自有属性。
+ */
+export interface MenuGroupOwnProps {
   /**
    * 对应 `MenuList.openKeys` 的唯一 key。
    */
   value: string;
   /**
    * 分组触发器内容。
+   *
+   * 传入字符串时自动包一层 `ListItemText`；传入 React 节点时可自行组合 `ListItemIcon` 与 `ListItemText`。
    */
   title: ReactNode;
-};
+}
+
 /**
- * MenuList 组件属性。
+ * MenuGroup 组件属性。
+ *
+ * 使用 `interface` 扩展原生 div props，便于 Storybook Docgen 推断 Controls。
  */
-export type MenuListProps = Omit<ComponentPropsWithRef<'div'>, 'onSelect'> & {
+export interface MenuGroupProps
+  extends Override<ComponentPropsWithRef<'div'>, MenuGroupOwnProps> {}
+
+/**
+ * MenuList 自有属性。
+ */
+export interface MenuListOwnProps {
   /**
    * 受控选中项；不传表示非受控模式。
    */
@@ -97,4 +117,12 @@ export type MenuListProps = Omit<ComponentPropsWithRef<'div'>, 'onSelect'> & {
    * @default 16
    */
   indent?: number;
-};
+}
+
+/**
+ * MenuList 组件属性。
+ *
+ * 使用 `interface` 扩展原生 div props，便于 Storybook Docgen 推断 Controls。
+ */
+export interface MenuListProps
+  extends Override<ComponentPropsWithRef<'div'>, MenuListOwnProps> {}

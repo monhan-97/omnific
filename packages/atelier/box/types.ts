@@ -6,7 +6,7 @@ import type { ScalingValue } from '../props/scaling.props';
 /**
  * Box 组件自有样式属性。
  */
-export type BoxOwnProps = AtelierProps & {
+export interface BoxOwnProps extends AtelierProps {
   /**
    * 是否显示默认 1px solid 边框。
    */
@@ -15,7 +15,7 @@ export type BoxOwnProps = AtelierProps & {
    * 调整结构 token 的缩放比例。
    */
   scaling?: ScalingValue;
-};
+}
 
 /**
  * 通用样式容器属性。

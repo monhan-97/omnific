@@ -1,0 +1,40 @@
+@use '../../styles/functions' as *;
+
+$prefix-cls: component-prefixes(result);
+
+.#{$prefix-cls} {
+  color: var(--color-fg);
+
+  &-title {
+    color: var(--color-fg);
+  }
+
+  &-subtitle {
+    color: var(--color-fg-muted);
+  }
+
+  &-body {
+    color: var(--color-fg);
+    background: var(--color-bg-subtle);
+  }
+
+  &-icon {
+    color: var(--color-fg-info);
+  }
+
+  &[data-status='success'] > .#{$prefix-cls}-icon {
+    color: var(--color-fg-success);
+  }
+
+  &[data-status='error'] > .#{$prefix-cls}-icon {
+    color: var(--color-fg-danger);
+  }
+
+  &[data-status='warning'] > .#{$prefix-cls}-icon {
+    color: var(--color-fg-warning);
+  }
+
+  &[data-status='info'] > .#{$prefix-cls}-icon {
+    color: var(--color-fg-info);
+  }
+}

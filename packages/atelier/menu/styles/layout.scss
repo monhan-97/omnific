@@ -8,6 +8,7 @@ $prefix-list-text: component-prefixes(list-item-text);
 
 .#{$prefix-cls} {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   width: 100%;
   height: var(--menu-item-height, var(--control-height-md));
@@ -67,6 +68,7 @@ $prefix-list-text: component-prefixes(list-item-text);
 .#{$prefix-menu-group} {
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
   width: 100%;
 
   &-trigger {

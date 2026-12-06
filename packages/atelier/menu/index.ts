@@ -14,4 +14,11 @@ export type {
 export { MenuGroup } from './MenuGroup';
 export { MenuItem } from './MenuItem';
 export { MenuList } from './MenuList';
-export type { MenuGroupProps, MenuItemProps, MenuListProps } from './types';
+export type {
+  MenuGroupOwnProps,
+  MenuGroupProps,
+  MenuItemOwnProps,
+  MenuItemProps,
+  MenuListOwnProps,
+  MenuListProps,
+} from './types';

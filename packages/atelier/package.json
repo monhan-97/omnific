@@ -57,6 +57,11 @@
       "import": "./dist/navigation/index.js",
       "default": "./dist/navigation/index.js"
     },
+    "./result": {
+      "types": "./dist/result/index.d.ts",
+      "import": "./dist/result/index.js",
+      "default": "./dist/result/index.js"
+    },
     "./transition": {
       "types": "./dist/transition/index.d.ts",
       "import": "./dist/transition/index.js",
@@ -97,7 +102,7 @@
   },
   "devDependencies": {
     "@omnific/tsconfig": "workspace:*",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

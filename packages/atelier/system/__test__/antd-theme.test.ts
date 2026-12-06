@@ -8,6 +8,7 @@ type CssVarSource = {
 
 const LIGHT_MENU_VARS = [
   '--color-accent-border',
+  '--color-accent-muted',
   '--color-bg-muted',
   '--color-border-muted',
   '--color-fg',
@@ -17,12 +18,15 @@ const LIGHT_MENU_VARS = [
 const DARK_MENU_VARS = [
   '--color-accent-border',
   '--color-accent-fg',
+  '--color-accent-muted',
   '--color-accent-subtle',
   '--color-bg',
   '--color-bg-muted',
   '--color-border-muted',
   '--color-fg',
   '--color-fg-disabled',
+  '--color-fg-inverted',
+  '--color-fg-muted',
 ];
 
 const getCssVarKeys = (system: CssVarSource) =>
@@ -58,7 +62,7 @@ describe('Ant Design MenuItem theme presets', () => {
 
   it('inherits unchanged dark values from the default theme', () => {
     expect(antdDarkSystem.cssVars).not.toHaveProperty('--color-border');
-    expect(antdDarkSystem.cssVars).not.toHaveProperty('--color-fg-muted');
+    expect(antdDarkSystem.cssVars).not.toHaveProperty('--color-fg-subtle');
     expect(antdDarkSystem.cssVars).not.toHaveProperty('--color-accent-solid');
     expect(antdDarkSystem.cssVars).not.toHaveProperty('--color-menu-item-active-bg');
     expect(antdDarkSystem.cssVars).not.toHaveProperty('--color-menu-item-hover-fg');
@@ -66,9 +70,11 @@ describe('Ant Design MenuItem theme presets', () => {
 
   it('resolves Ant Design light MenuItem tokens', () => {
     expect(resolveColorVar(antdLightSystem, '--color-fg')).toBe('rgba(0, 0, 0, 0.88)');
+    expect(resolveColorVar(antdLightSystem, '--color-fg-inverted')).toBe('rgb(0 0 0 / 88%)');
     expect(resolveColorVar(antdLightSystem, '--color-bg-muted')).toBe('rgba(0, 0, 0, 0.06)');
     expect(resolveColorVar(antdLightSystem, '--color-accent-fg')).toBe('#1677ff');
     expect(resolveColorVar(antdLightSystem, '--color-accent-subtle')).toBe('#e6f4ff');
+    expect(resolveColorVar(antdLightSystem, '--color-accent-muted')).toBe('#e6f4ff');
     expect(resolveColorVar(antdLightSystem, '--color-fg-disabled')).toBe('rgba(0, 0, 0, 0.25)');
     expect(resolveColorVar(antdLightSystem, '--color-border-muted')).toBe(
       'rgba(5, 5, 5, 0.06)',
@@ -78,9 +84,12 @@ describe('Ant Design MenuItem theme presets', () => {
   it('resolves Ant Design dark Menu tokens', () => {
     expect(resolveColorVar(antdDarkSystem, '--color-bg')).toBe('#001529');
     expect(resolveColorVar(antdDarkSystem, '--color-fg')).toBe('rgba(255, 255, 255, 0.65)');
+    expect(resolveColorVar(antdDarkSystem, '--color-fg-muted')).toBe('rgba(255, 255, 255, 0.45)');
+    expect(resolveColorVar(antdDarkSystem, '--color-fg-inverted')).toBe('#ffffff');
     expect(resolveColorVar(antdDarkSystem, '--color-bg-muted')).toBe('transparent');
     expect(resolveColorVar(antdDarkSystem, '--color-accent-fg')).toBe('#ffffff');
     expect(resolveColorVar(antdDarkSystem, '--color-accent-subtle')).toBe('#1677ff');
+    expect(resolveColorVar(antdDarkSystem, '--color-accent-muted')).toBe('transparent');
     expect(resolveColorVar(antdDarkSystem, '--color-fg-disabled')).toBe(
       'rgba(255, 255, 255, 0.25)',
     );

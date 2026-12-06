@@ -115,29 +115,31 @@ selected 项 hover 时 MUST 保持 selected 背景与文字颜色。MUST NOT 通
 
 ### Requirement: 提供 Ant Design Menu light 与 dark system preset
 
-`@omnific/atelier/system` MUST 导出 `antdLightTheme`、`antdDarkTheme`、`antdLightSystem` 与 `antdDarkSystem`。两个 system MUST 使用不同名称，并 MUST 只声明 MenuItem 消费的颜色变量：
+`@omnific/atelier/system` MUST 导出 `antdLightTheme`、`antdDarkTheme`、`antdLightSystem` 与 `antdDarkSystem`。两个 system MUST 使用不同名称，并 MUST 只声明 MenuItem 及其图标、侧栏折叠控件消费的颜色变量：
 
 ```text
 --color-bg
---color-fg
 --color-bg-muted
+--color-fg
+--color-fg-muted
+--color-fg-inverted
+--color-fg-disabled
 --color-accent-fg
 --color-accent-subtle
---color-accent-border
---color-fg-disabled
+--color-accent-muted
 --color-border-muted
 ```
 
-系统 MUST NOT 声明 danger、warning、success、info palette 或其他与 MenuItem 无关的颜色。与 Atelier 默认主题相同的值 MUST 省略，并由 `:root` 默认主题继承；MUST NOT 重复写入相同值。
+系统 MUST NOT 声明 danger、warning、success、info palette 或其他与菜单区域无关的颜色。与 Atelier 默认主题相同的值 MUST 省略，并由 `:root` 默认主题继承；MUST NOT 重复写入相同值。
 
-light system MAY 继续继承默认主题已经匹配的 `--color-accent-fg` 与 `--color-accent-subtle`。dark system MUST 使用 Ant Design Menu `theme="dark"` 的皮肤值，覆盖 MenuItem 的 8 个颜色变量；MUST NOT 使用 ConfigProvider `darkAlgorithm` 的 `#141414`、`#15325b`、`#1668dc` 组合替代 Menu dark 皮肤。
+light system MAY 继续继承默认主题已经匹配的 `--color-accent-fg` 与 `--color-accent-subtle`。dark system MUST 使用 Ant Design Menu `theme="dark"` 的皮肤值，覆盖菜单区域的颜色变量，并 MUST 为 `--color-fg-muted` 提供浅色值，避免次级文字或图标在深色底上继承默认黑色；MUST NOT 使用 ConfigProvider `darkAlgorithm` 的 `#141414`、`#15325b`、`#1668dc` 组合替代 Menu dark 皮肤。
 
 MenuItem MUST 不感知 system 名称，只消费当前作用域内的 CSS 变量。应用 MUST 通过 `useTheme(antdLightSystem)` 或 `useTheme(antdDarkSystem)` 切换皮肤。
 
 #### Scenario: 只写 MenuItem 增量主题
 
 - **WHEN** 检查 `antdLightTheme` 与 `antdDarkTheme`
-- **THEN** 只包含 MenuItem 消费的颜色变量
+- **THEN** 只包含菜单区域消费的颜色变量
 - **AND** 每一项都与 `defaultSystem` 对应 CSS 变量的值不同
 - **AND** 不包含 danger、warning、success、info 等完整 palette
 

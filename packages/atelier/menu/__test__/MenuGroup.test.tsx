@@ -2,9 +2,14 @@
 
 import '@testing-library/jest-dom/vitest';
 
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { ListItemIcon, ListItemText } from '../../list';
 import { menuGroupPrefixCls } from '../constants';
 import { MenuGroup } from '../MenuGroup';
 import { MenuItem } from '../MenuItem';
@@ -123,5 +128,48 @@ describe('MenuGroup', () => {
       'true',
     );
     expect(container.querySelector(`.${menuGroupPrefixCls}:has([data-selected='true'])`)).not.toBeNull();
+  });
+
+  it('renders composed title content without wrapping non-string titles', () => {
+    render(
+      <MenuList>
+        <MenuGroup
+          title={
+            <>
+              <ListItemIcon aria-hidden='true'>S</ListItemIcon>
+              <ListItemText>System</ListItemText>
+            </>
+          }
+          value='system'
+        >
+          <MenuItem>Users</MenuItem>
+        </MenuGroup>
+      </MenuList>,
+    );
+
+    const trigger = screen.getByRole('menuitem', { name: 'System' });
+
+    expect(trigger.querySelector('.atelier-list-item-icon')).toHaveTextContent('S');
+    expect(trigger.querySelector('.atelier-list-item-text')).toHaveTextContent('System');
+  });
+
+  it('forwards the group aria-label to the trigger button', () => {
+    render(
+      <MenuList>
+        <MenuGroup aria-label='System' title={<ListItemIcon>S</ListItemIcon>} value='system'>
+          <MenuItem>Users</MenuItem>
+        </MenuGroup>
+      </MenuList>,
+    );
+
+    expect(screen.getByRole('menuitem', { name: 'System' })).toBeInTheDocument();
+  });
+
+  it('does not pin the group arrow to a separate muted color', () => {
+    const themePath = path.join(path.dirname(fileURLToPath(import.meta.url)), '../styles/theme.scss');
+    const themeSource = readFileSync(themePath, 'utf8');
+
+    // 箭头默认继承 trigger 文字色，不单独绑 --color-fg-muted。
+    expect(themeSource).not.toMatch(/&-arrow\s*\{[^}]*color:\s*var\(--color-fg-muted\)/);
   });
 });

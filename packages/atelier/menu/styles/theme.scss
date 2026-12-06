@@ -25,7 +25,10 @@ $prefix-list-icon: component-prefixes(list-item-icon);
     color: inherit;
   }
 
-  &:hover {
+  // antd light: hover 仅底（字色=fg）；antd dark: itemHoverBg=transparent + itemHoverColor=#fff
+  // --color-fg-inverted：默认/light 与 fg 同色；antd dark 覆写为 #fff
+  &:hover:not(:disabled) {
+    color: var(--color-fg-inverted);
     background-color: var(--color-bg-muted);
   }
 
@@ -34,11 +37,18 @@ $prefix-list-icon: component-prefixes(list-item-icon);
     outline-offset: 1px;
   }
 
+  // antd light: itemActiveBg ≈ accent-muted；antd dark: itemActiveBg = transparent
+  // 与 selected（accent-subtle）拆开，避免 dark 下分组触发器按下闪蓝。
   &:active {
-    background-color: var(--color-accent-subtle);
+    background-color: var(--color-accent-muted);
   }
 
   &[data-selected='true'] {
+    color: var(--color-accent-fg);
+    background-color: var(--color-accent-subtle);
+  }
+
+  &[data-selected='true']:hover:not(:disabled) {
     color: var(--color-accent-fg);
     background-color: var(--color-accent-subtle);
   }
@@ -77,9 +87,5 @@ $prefix-list-icon: component-prefixes(list-item-icon);
   // 子项选中时高亮祖先触发器文字（收起不卸载，保证 :has 仍能命中）
   &:has([data-selected='true']) > .#{$prefix-menu-group}-trigger {
     color: var(--color-accent-fg);
-  }
-
-  &-arrow {
-    color: var(--color-fg-muted);
   }
 }

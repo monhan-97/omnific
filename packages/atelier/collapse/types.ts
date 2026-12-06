@@ -11,7 +11,7 @@ export type CollapseOrientation = 'horizontal' | 'vertical';
 /**
  * Collapse 自有属性。
  */
-export type CollapseOwnProps = {
+export interface CollapseOwnProps {
   /**
    * 折叠后的宽度（`horizontal`）或高度（`vertical`）。
    *
@@ -24,7 +24,7 @@ export type CollapseOwnProps = {
    * @default 'vertical'
    */
   orientation?: CollapseOrientation;
-};
+}
 
 /**
  * 折叠过渡组件属性。

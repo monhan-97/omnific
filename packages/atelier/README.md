@@ -278,6 +278,36 @@ Use `ListCollection` with `useListItem` to register item elements in DOM order,
 or provide your own getters. Disabled `MenuItem` components write `null` to the
 label array, so typeahead never matches them.
 
+## Result
+
+`Result` renders a centered feedback state for operation outcomes and common
+page statuses. It has no card chrome—just an icon, title, optional subtitle,
+optional body content, and an action area.
+
+```tsx
+import { Button, Result } from '@omnific/atelier';
+import '@omnific/atelier/styles.css';
+
+<Result
+  status='error'
+  title='Page failed to load'
+  subTitle='A network issue or asset update may have interrupted this page.'
+  extra={
+    <>
+      <Button color='primary' type='button' variant='solid'>
+        Reload
+      </Button>
+      <Button type='button'>Back to dashboard</Button>
+    </>
+  }
+/>;
+```
+
+`status` accepts `success`, `error`, `info`, and `warning`. The default is
+`info`. Omit `icon` to use the built-in status glyph from `@omnific/icons`.
+Pass `icon` to replace the default glyph while keeping `data-status`. Use
+`children` for extra body content such as error details.
+
 ## Storybook
 
 Curated component examples live under `packages/atelier/__stories__` and

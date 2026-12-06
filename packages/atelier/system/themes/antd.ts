@@ -21,6 +21,8 @@ export const antdLightTheme = {
         muted: 'rgba(5, 5, 5, 0.06)',
       },
       accent: {
+        // antd light itemActiveBg（controlItemBgActive）
+        muted: '#e6f4ff',
         border: '#91caff',
       },
     },
@@ -43,6 +45,10 @@ export const antdDarkTheme = {
       },
       fg: {
         base: 'rgba(255, 255, 255, 0.65)',
+        // 次级文字与图标（如侧栏折叠按钮、ListItemIcon）在深色底上使用浅色
+        muted: 'rgba(255, 255, 255, 0.45)',
+        // MenuItem hover：antd dark itemHoverColor=#fff（默认 light 已把 inverted 改成深色）
+        inverted: '#ffffff',
         disabled: 'rgba(255, 255, 255, 0.25)',
       },
       border: {
@@ -50,7 +56,10 @@ export const antdDarkTheme = {
       },
       accent: {
         fg: '#ffffff',
+        // antd dark itemSelectedBg
         subtle: '#1677ff',
+        // antd dark itemActiveBg
+        muted: 'transparent',
         border: '#91caff',
       },
     },

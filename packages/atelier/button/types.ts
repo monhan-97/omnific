@@ -58,7 +58,7 @@ export interface ButtonProps extends ComponentPropsWithRef<'button'> {
 /**
  * Button 内部加载图标属性。
  */
-export type LoadingIconProps = {
+export interface LoadingIconProps {
   /**
    * 元素类名。
    */
@@ -75,4 +75,4 @@ export type LoadingIconProps = {
    * 元素行内样式。
    */
   style?: CSSProperties;
-};
+}
