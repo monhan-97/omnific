@@ -1,5 +1,11 @@
 # @omnific/store
 
+## 0.5.4
+
+### Patch Changes
+
+- a764d41: Tighten import-x rules for type imports, cycles, and self-package imports; break react-scripts script context cycle; detect app-local @swc/helpers and declare it as an optional peer; require jotai ^3.1.
+
 ## 0.5.3
 
 ### Patch Changes
