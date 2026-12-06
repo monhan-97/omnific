@@ -27,6 +27,11 @@
       "import": "./dist/main.js",
       "default": "./dist/main.js"
     },
+    "./ChevronLeft": {
+      "types": "./dist/ChevronLeft.d.ts",
+      "import": "./dist/ChevronLeft.js",
+      "default": "./dist/ChevronLeft.js"
+    },
     "./ChevronRight": {
       "types": "./dist/ChevronRight.d.ts",
       "import": "./dist/ChevronRight.js",
@@ -36,6 +41,26 @@
       "types": "./dist/ChevronUp.d.ts",
       "import": "./dist/ChevronUp.js",
       "default": "./dist/ChevronUp.js"
+    },
+    "./CircleAlert": {
+      "types": "./dist/CircleAlert.d.ts",
+      "import": "./dist/CircleAlert.js",
+      "default": "./dist/CircleAlert.js"
+    },
+    "./CircleCheck": {
+      "types": "./dist/CircleCheck.d.ts",
+      "import": "./dist/CircleCheck.js",
+      "default": "./dist/CircleCheck.js"
+    },
+    "./CircleUser": {
+      "types": "./dist/CircleUser.d.ts",
+      "import": "./dist/CircleUser.js",
+      "default": "./dist/CircleUser.js"
+    },
+    "./CircleX": {
+      "types": "./dist/CircleX.d.ts",
+      "import": "./dist/CircleX.js",
+      "default": "./dist/CircleX.js"
     },
     "./EyeIcon": {
       "types": "./dist/EyeIcon.d.ts",
@@ -47,30 +72,70 @@
       "import": "./dist/EyeOffIcon.js",
       "default": "./dist/EyeOffIcon.js"
     },
+    "./History": {
+      "types": "./dist/History.d.ts",
+      "import": "./dist/History.js",
+      "default": "./dist/History.js"
+    },
+    "./Info": {
+      "types": "./dist/Info.d.ts",
+      "import": "./dist/Info.js",
+      "default": "./dist/Info.js"
+    },
+    "./LayoutDashboard": {
+      "types": "./dist/LayoutDashboard.d.ts",
+      "import": "./dist/LayoutDashboard.js",
+      "default": "./dist/LayoutDashboard.js"
+    },
     "./LoadingIcon": {
       "types": "./dist/LoadingIcon.d.ts",
       "import": "./dist/LoadingIcon.js",
       "default": "./dist/LoadingIcon.js"
     },
-    "./PanelLeftClose": {
-      "types": "./dist/PanelLeftClose.d.ts",
-      "import": "./dist/PanelLeftClose.js",
-      "default": "./dist/PanelLeftClose.js"
+    "./LogIn": {
+      "types": "./dist/LogIn.d.ts",
+      "import": "./dist/LogIn.js",
+      "default": "./dist/LogIn.js"
+    },
+    "./Menu": {
+      "types": "./dist/Menu.d.ts",
+      "import": "./dist/Menu.js",
+      "default": "./dist/Menu.js"
     },
     "./RotateCw": {
       "types": "./dist/RotateCw.d.ts",
       "import": "./dist/RotateCw.js",
       "default": "./dist/RotateCw.js"
     },
+    "./ScrollText": {
+      "types": "./dist/ScrollText.d.ts",
+      "import": "./dist/ScrollText.js",
+      "default": "./dist/ScrollText.js"
+    },
     "./Search": {
       "types": "./dist/Search.d.ts",
       "import": "./dist/Search.js",
       "default": "./dist/Search.js"
     },
+    "./Settings": {
+      "types": "./dist/Settings.d.ts",
+      "import": "./dist/Settings.js",
+      "default": "./dist/Settings.js"
+    },
     "./SlidersHorizontal": {
       "types": "./dist/SlidersHorizontal.d.ts",
       "import": "./dist/SlidersHorizontal.js",
       "default": "./dist/SlidersHorizontal.js"
+    },
+    "./UserCog": {
+      "types": "./dist/UserCog.d.ts",
+      "import": "./dist/UserCog.js",
+      "default": "./dist/UserCog.js"
+    },
+    "./Users": {
+      "types": "./dist/Users.d.ts",
+      "import": "./dist/Users.js",
+      "default": "./dist/Users.js"
     },
     "./X": {
       "types": "./dist/X.d.ts",
@@ -104,7 +169,7 @@
     "@omnific/react-scripts": "workspace:*",
     "@omnific/tsconfig": "workspace:*",
     "@swc/helpers": "0.5.24",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "19.3.0",
     "clsx": "2.1.1",
     "react": "^19.3.1",

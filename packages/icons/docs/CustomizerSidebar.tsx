@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { clsx } from 'clsx';
 
-import { PanelLeftClose, RotateCw } from '@omnific/icons';
+import { RotateCw, X } from '@omnific/icons';
 
 import type { IconCategory, IconCustomizerSettings } from './icon-gallery-model';
 
@@ -61,7 +61,7 @@ export default function CustomizerSidebar(props: CustomizerSidebarProps) {
           title='Close customizer'
           type='button'
         >
-          <PanelLeftClose aria-hidden='true' size={18} />
+          <X aria-hidden='true' size={18} />
         </button>
 
         <section
