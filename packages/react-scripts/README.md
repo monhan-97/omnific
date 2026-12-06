@@ -6,6 +6,8 @@ Usage:
 npm i -D @omnific/react-scripts @swc/helpers
 ```
 
+Install `@swc/helpers` in the app so SWC can externalize helpers and slightly shrink the bundle. Without it, builds still work and helpers are inlined.
+
 In `package.json`:
 
 ```json

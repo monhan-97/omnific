@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { startBuild } from '../scripts/build';
-import type { ScriptContext } from '../Service';
+import type { ScriptContext } from '../types';
 
 const { closeMock, runMock, rspackMock } = vi.hoisted(() => {
   const closeMock = vi.fn((callback: (error?: Error | null) => void) => {

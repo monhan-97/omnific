@@ -1,4 +1,4 @@
-import type { Configuration, Mode } from '@rspack/core';
+import type { Mode } from '@rspack/core';
 import { hasValue, isFunction, isNil, isUndefined } from '@omnific/utils';
 import { merge } from 'rspack-merge';
 
@@ -9,15 +9,7 @@ import { findEntryFile } from './utils/find-entry-file';
 import paths, { setPublicDirectory, setSourceDirectory } from './paths';
 import createRspackConfig from './rspack.config';
 import type { ConfigureRspack, ReactScriptsConfig } from './main';
-
-/**
- * 传递给构建和开发命令的运行时上下文。
- */
-export type ScriptContext = {
-  mode: Mode;
-  service: Service;
-  rspackConfig: Configuration;
-};
+import type { ScriptContext } from './types';
 
 /**
  * 协调命令执行、环境设置和用户配置加载。
@@ -59,10 +51,8 @@ export class Service {
     await this.init(mode);
 
     await command({
-      mode,
-      service: this,
       rspackConfig: this.resolveRspackConfig(),
-    });
+    } satisfies ScriptContext);
   }
 
   async loaderUserConfig() {

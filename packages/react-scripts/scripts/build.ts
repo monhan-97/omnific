@@ -5,7 +5,7 @@ import { styleText } from 'node:util';
 import type { Compiler, Stats } from '@rspack/core';
 import { rspack } from '@rspack/core';
 
-import type { ScriptContext } from '../Service';
+import type { ScriptContext } from '../types';
 import { emptyDirectory } from '../utils/fs-extra';
 import { measureFileSizesBeforeBuild, printFileSizesAfterBuild } from '../utils/file-size-reporter';
 import paths from '../paths';

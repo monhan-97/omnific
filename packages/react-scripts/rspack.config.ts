@@ -34,7 +34,7 @@ const tailwindPostcssPluginPath = hasTailwind
     })
   : undefined;
 
-const hasSwcHelper = detectPackage('@swc/helpers');
+const hasSwcHelper = detectPackage('@swc/helpers', appPackageOptions);
 
 const sassRegex = /\.(scss|sass)$/;
 

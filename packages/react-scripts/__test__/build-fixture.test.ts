@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { rspack } from '@rspack/core';
+import type { SwcLoaderOptions } from '@rspack/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type createRspackConfig from '../rspack.config';
@@ -68,6 +69,52 @@ function linkFixturePackage(directoryPath: string, packageName: string) {
 
   fs.mkdirSync(path.dirname(targetPath), { recursive: true });
   fs.symlinkSync(fs.realpathSync(sourcePath), targetPath, 'dir');
+}
+
+function getSwcExternalHelpers(config: RspackConfig) {
+  const oneOfRules =
+    (
+      config.module?.rules?.[0] as
+        | { oneOf?: Array<{ use?: { loader?: string; options?: SwcLoaderOptions } }> }
+        | undefined
+    )?.oneOf ?? [];
+  const swcRule = oneOfRules.find(rule => rule.use?.loader === 'builtin:swc-loader');
+
+  return swcRule?.use?.options?.jsc?.externalHelpers;
+}
+
+async function withFixtureConfigAndDetectPackage<T>(
+  directoryPath: string,
+  detectPackageImplementation: (packageName: string) => boolean,
+  action: (config: RspackConfig) => T | PromiseLike<T>,
+) {
+  const originalDirectoryPath = process.cwd();
+  const originalNodeEnvironment = process.env.NODE_ENV;
+
+  vi.resetModules();
+  vi.doMock(detectPackageModulePath, () => ({
+    detectPackage: detectPackageImplementation,
+    resolvePackage: (packageName: string) => packageName,
+    resolveRequiredPackage: (packageName: string) => packageName,
+  }));
+  vi.doMock(pathsModulePath, () => createPathsMock(directoryPath));
+  process.chdir(directoryPath);
+  process.env.NODE_ENV = 'production';
+
+  try {
+    const configModule = await import('../rspack.config');
+    return await action((configModule.default as typeof createRspackConfig)());
+  } finally {
+    vi.doUnmock(detectPackageModulePath);
+    vi.doUnmock(pathsModulePath);
+    process.chdir(originalDirectoryPath);
+
+    if (originalNodeEnvironment) {
+      process.env.NODE_ENV = originalNodeEnvironment;
+    } else {
+      delete process.env.NODE_ENV;
+    }
+  }
 }
 
 function createAppFixture(styleIntegration: StyleIntegration) {
@@ -179,6 +226,26 @@ afterEach(() => {
 });
 
 describe('react-scripts build fixtures', () => {
+  it('wires SWC externalHelpers from app-local @swc/helpers detection', async () => {
+    const directoryPath = createAppFixture('css');
+
+    await withFixtureConfigAndDetectPackage(
+      directoryPath,
+      packageName => packageName === 'react/jsx-runtime',
+      config => {
+        expect(getSwcExternalHelpers(config)).toBe(false);
+      },
+    );
+
+    await withFixtureConfigAndDetectPackage(
+      directoryPath,
+      packageName => packageName === 'react/jsx-runtime' || packageName === '@swc/helpers',
+      config => {
+        expect(getSwcExternalHelpers(config)).toBe(true);
+      },
+    );
+  });
+
   it('enables persistent cache and lazy dynamic imports in development', async () => {
     const directoryPath = createAppFixture('css');
     await withFixtureConfig(

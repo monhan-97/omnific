@@ -5,7 +5,7 @@ import { styleText } from 'node:util';
 import { RspackDevServer } from '@rspack/dev-server';
 import { isUndefined } from '@omnific/utils';
 
-import type { ScriptContext } from '../Service';
+import type { ScriptContext } from '../types';
 import { choosePort, createCompiler, prepareUrls } from '../utils/development-server-utilities';
 import clearConsole from '../utils/clear-console';
 import paths from '../paths';
