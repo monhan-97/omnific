@@ -1,5 +1,22 @@
 # @omnific/atelier
 
+## 0.8.0
+
+### Minor Changes
+
+- d7c17c1: Add `Result` for centered operation and page status feedback, using `@omnific/icons` status icons for success/error/info/warning, custom `icon`, `extra` actions, and optional body content.
+
+### Patch Changes
+
+- d7c17c1: Use a light muted foreground in `antdDarkSystem` so secondary text and icons (such as sidebar collapse controls) remain readable on dark surfaces.
+- d7c17c1: Allow `MenuGroup` title to render composed content such as `ListItemIcon` and `ListItemText` without forcing a string wrapper.
+- Updated dependencies [adbccad]
+- Updated dependencies [adbccad]
+- Updated dependencies [adbccad]
+- Updated dependencies [adbccad]
+- Updated dependencies [adbccad]
+  - @omnific/icons@0.2.0
+
 ## 0.7.0
 
 ### Minor Changes
